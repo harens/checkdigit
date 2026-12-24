@@ -81,13 +81,15 @@ def validate(data: str) -> bool:
 
     Examples:
         >>> from checkdigit import gs1
+        >>> gs1.validate("")
+        False
         >>> gs1.validate("224245438987081447")
         False
         >>> gs1.validate("961552634342856982")
         True
     """
     # Data is cleansed by the calculate function
-    return calculate(data[:-1]) == data[-1]
+    return bool(data) and calculate(data[:-1]) == data[-1]
 
 
 def missing(data: str) -> str:
@@ -105,6 +107,8 @@ def missing(data: str) -> str:
 
     Examples:
         >>> from checkdigit import gs1
+        >>> gs1.missing("")
+        'Invalid'
         >>> gs1.missing("?8945528")
         '9'
         >>> gs1.missing("992802?035392")

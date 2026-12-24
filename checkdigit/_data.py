@@ -143,6 +143,9 @@ def missing_template(data: str, module: str) -> str:
     Returns:
         str: The missing value that should've been where the question mark was
     """
+    if not data:
+        return "Invalid"
+
     # Imports the relevant module for the data type
     data_type = import_module_with_interface(module)
 
