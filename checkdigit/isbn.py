@@ -74,6 +74,8 @@ def validate(data: str) -> bool:
     Examples:
         >>> from checkdigit import isbn
         >>> # ISBN-10
+        >>> isbn.validate("")
+        False
         >>> isbn.validate("0198526636")
         True
         >>> # ISBN-13
@@ -82,7 +84,7 @@ def validate(data: str) -> bool:
     """
     # The calculate method already cleanses the data.
     # If the return result is 'Invalid', it won't match the check digit (hence false).
-    return calculate(data[:-1]) == data[-1]
+    return bool(data) and calculate(data[:-1]) == data[-1]
 
 
 def missing(data: str) -> str:
@@ -98,6 +100,8 @@ def missing(data: str) -> str:
     Examples:
         >>> from checkdigit import isbn
         >>> # ISBN-10
+        >>> isbn.missing("")
+        'Invalid'
         >>> isbn.missing("15688?111X")
         '1'
         >>> # ISBN-13

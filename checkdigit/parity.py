@@ -66,6 +66,8 @@ def validate(data: str, even: bool = True) -> bool:
     Examples:
         >>> from checkdigit import parity
         >>> # Even parity
+        >>> parity.validate("")
+        False
         >>> parity.validate("01100")
         True
         >>> parity.validate("01101")
@@ -78,7 +80,7 @@ def validate(data: str, even: bool = True) -> bool:
         False
     """
     data = cleanse(data)
-    return calculate(data[:-1], even) == data[-1]
+    return bool(data) and calculate(data[:-1], even) == data[-1]
 
 
 def missing(data: str, even: bool = True) -> str:

@@ -66,6 +66,8 @@ def validate(data: str) -> bool:
 
     Examples:
         >>> from checkdigit import luhn
+        >>> luhn.validate("")
+        False
         >>> luhn.validate("541756116585277")
         True
         >>> luhn.validate("79927398713")
@@ -77,9 +79,7 @@ def validate(data: str) -> bool:
 
     """
     data = cleanse(data)
-    return (
-        calculate(data[:-1]) == data[-1]
-    )  # Determines if calculated Check Digit of the data is the last digit given
+    return bool(data) and calculate(data[:-1]) == data[-1]
 
 
 def missing(data: str) -> str:
@@ -94,6 +94,8 @@ def missing(data: str) -> str:
 
     Examples:
         >>> from checkdigit import luhn
+        >>> luhn.missing("")
+        'Invalid'
         >>> luhn.missing("54175611658527?")
         '7'
         >>> luhn.missing("515853022?76176")

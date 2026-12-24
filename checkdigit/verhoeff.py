@@ -85,12 +85,14 @@ def validate(data: str) -> bool:
 
     Examples:
         >>> from checkdigit import verhoeff
+        >>> verhoeff.validate("")
+        False
         >>> verhoeff.validate('585649')
         True
         >>> verhoeff.validate('13735')
         False
     """
-    return calculate(data[:-1]) == data[-1]
+    return bool(data) and calculate(data[:-1]) == data[-1]
 
 
 def missing(data: str) -> str:
@@ -105,6 +107,8 @@ def missing(data: str) -> str:
 
     Examples:
         >>> from checkdigit import verhoeff
+        >>> verhoeff.missing("")
+        'Invalid'
         >>> verhoeff.missing("23?3")
         '6'
         >>> verhoeff.missing("999?")
